@@ -7,6 +7,10 @@
 3. Console > Build > Firestore Database > Create database.
 4. Firestore > Rules: paste `firestore.rules` and Publish.
 
+`src/firebaseConfig.js` contains the Firebase Web SDK config, Firestore, Auth,
+and web-only Analytics setup. Do not paste JavaScript config into
+`firestore.rules`; that file accepts security rules only.
+
 ## 2. Run
 ```
 npm install

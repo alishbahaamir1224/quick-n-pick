@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
+import { getAnalytics, isSupported } from "firebase/analytics";
 
 // Paste the values from:
 // Firebase Console > Project settings > Your apps > Web app > firebaseConfig
@@ -18,3 +19,12 @@ const app = initializeApp(firebaseConfig);
 
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+
+// Analytics is supported by the website, not by the native Expo app.
+// Keeping this web-safe prevents Firebase Analytics from crashing on Android/iOS.
+export const analyticsPromise =
+  typeof window === "undefined"
+    ? Promise.resolve(null)
+    : isSupported()
+        .then((supported) => (supported ? getAnalytics(app) : null))
+        .catch(() => null);

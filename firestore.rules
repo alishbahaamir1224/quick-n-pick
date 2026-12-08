@@ -2,6 +2,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Firebase config belongs in src/firebaseConfig.js.
+    // This file contains Firestore security rules only.
+
     // Anyone can send a contact message, nobody can read them from the website.
     match /contactMessages/{id} {
       allow create: if request.resource.data.keys().hasOnly(['name','email','message','createdAt'])
